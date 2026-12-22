@@ -309,3 +309,33 @@ body{background:var(--bg)!important;color:var(--ink)!important;font-family:'DM S
 .architecture-board{border-radius:0!important;box-shadow:none!important}.foot{background:#171512!important;color:#f4f0e8!important}
 @media(max-width:850px){.editorial-grid{grid-template-columns:1fr;gap:25px}.editorial-visual{height:500px;max-width:650px;width:100%;margin:auto}.editorial-note{margin-top:30px}}
 @media(max-width:520px){.editorial-wrap{width:min(100% - 30px,1320px)!important}.editorial-kicker{font-size:.53rem}.editorial-copy h1{font-size:clamp(3.4rem,16vw,5rem)}.editorial-visual{height:410px}.editorial-sticker{width:85px;height:85px;font-size:.65rem}.photo-small{border-width:5px}.editorial-grid{padding:38px 0 45px}}
+
+
+/* Subject-correct editorial artwork: data science, not fashion photography */
+html,body{background:#f4f0e8!important;color:#171512!important}
+.editorial-hero,.hero.editorial-hero{background:#f4f0e8!important;color:#171512!important}
+.editorial-visual.data-visual{height:clamp(440px,57vw,680px);position:relative;isolation:isolate}
+.data-paper{position:absolute;inset:4% 8% 7% 5%;background:#e8e2d7;border:1px solid #171512;padding:clamp(18px,3vw,34px);transform:rotate(1.5deg);box-shadow:10px 10px 0 #d7cfc2;display:flex;flex-direction:column}
+.data-paper-head,.data-paper-foot{display:flex;justify-content:space-between;font:500 .6rem 'DM Mono',monospace;letter-spacing:.12em;color:#70695f}
+.data-visual-title{font:500 clamp(2.4rem,5vw,5.3rem)/.9 'Space Grotesk',sans-serif;letter-spacing:-.08em;margin:34px 0 24px}
+.data-visual-title i{font-family:Georgia,serif;color:#d94d75;font-weight:400}
+.data-chart{display:flex;gap:12px;align-items:stretch;flex:1;min-height:130px;border-top:1px solid #c9c0b3;border-bottom:1px solid #c9c0b3;padding:12px 0}
+.chart-y{display:flex;flex-direction:column;justify-content:space-between;font: .52rem 'DM Mono',monospace;color:#81796e}
+.chart-bars{display:flex;align-items:end;justify-content:space-around;gap:clamp(5px,1.3vw,15px);flex:1;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(25% - 1px),#d4ccbf calc(25% - 1px),#d4ccbf 25%)}
+.chart-bars i{display:block;width:8%;height:var(--h);background:#d94d75;min-height:12px;position:relative}
+.chart-bars i:nth-child(2n){background:#171512}.chart-bars i:nth-child(3n){background:#9aab55}
+.data-paper-foot{padding-top:14px}
+.data-float{position:absolute;z-index:2;background:#fffdf8;border:1px solid #171512;padding:16px 18px;box-shadow:5px 5px 0 rgba(23,21,18,.12)}
+.data-float-top{right:0;top:13%;width:160px;transform:rotate(4deg)}
+.float-label{display:block;font:500 .56rem 'DM Mono',monospace;letter-spacing:.1em;color:#777064}
+.data-float strong{display:block;font:600 2.6rem 'Space Grotesk';letter-spacing:-.08em;margin:6px 0}
+.data-float strong small{font-size:1rem;color:#d94d75}
+.float-trend{font: .58rem 'DM Mono',monospace;color:#777064}
+.data-float-bottom{left:0;bottom:0;width:190px;transform:rotate(-4deg)}
+.scatter-art{height:65px;position:relative;margin:8px 0;background:linear-gradient(135deg,transparent 49.5%,#d8d0c3 50%,transparent 50.5%)}
+.scatter-art i{position:absolute;width:8px;height:8px;border-radius:50%;background:#d94d75}
+.scatter-art i:nth-child(1){left:8%;top:70%}.scatter-art i:nth-child(2){left:18%;top:53%}.scatter-art i:nth-child(3){left:27%;top:61%}.scatter-art i:nth-child(4){left:35%;top:34%}.scatter-art i:nth-child(5){left:45%;top:45%}.scatter-art i:nth-child(6){left:54%;top:25%}.scatter-art i:nth-child(7){left:64%;top:38%}.scatter-art i:nth-child(8){left:72%;top:12%}.scatter-art i:nth-child(9){left:82%;top:22%}.scatter-art i:nth-child(10){left:91%;top:5%}.scatter-art i:nth-child(11){left:23%;top:18%;background:#9aab55}.scatter-art i:nth-child(12){left:68%;top:68%;background:#9aab55}
+.editorial-visual.data-visual .editorial-sticker{background:#d8ff4f;color:#171512}
+.editorial-visual.data-visual .editorial-index{color:#70695f}
+@media(max-width:850px){.editorial-visual.data-visual{height:500px;max-width:650px;width:100%;margin:auto}}
+@media(max-width:520px){.editorial-visual.data-visual{height:410px}.data-float-top{width:125px;padding:11px}.data-float-bottom{width:150px;padding:11px}.data-float strong{font-size:2rem}.data-visual-title{margin:25px 0 18px}}
