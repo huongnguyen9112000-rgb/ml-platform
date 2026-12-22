@@ -1,105 +1,84 @@
 {% extends "base.html" %}
 {% block body %}
 <main>
-<section class="hero"><div class="wrap">
-  <p class="eyebrow">{{ profile.role }}</p>
-  <h1>{{ profile.name }}</h1>
-  <p class="lead">{{ profile.tagline }}</p>
-  <div class="cta">
-    <a class="btn primary" href="#projects">Xem 4 dự án</a>
-    {% if sso_url %}<a class="btn" href="{{ sso_url }}/register">Tạo tài khoản chung</a>{% endif %}
-  </div>
-  <dl class="facts">
-    <div><dt>4</dt><dd>ứng dụng học máy</dd></div>
-    <div><dt>1</dt><dd>tài khoản dùng chung</dd></div>
-    <div><dt>4</dt><dd>API và cơ sở dữ liệu tách biệt</dd></div><div><dt>1</dt><dd>dịch vụ SSO độc lập</dd></div>
-  </dl>
-</div></section>
+  <section class="hero hero-v2">
+    <div class="wrap hero-layout">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> MACHINE LEARNING PORTFOLIO</p>
+        <h1>{{ profile.name }}<br><span class="hero-accent">Data · Models · Products</span></h1>
+        <p class="lead">{{ profile.tagline }}</p>
+        <p class="hero-bio">{{ profile.bio }}</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">Khám phá 4 dự án <span aria-hidden="true">↗</span></a>
+          {% if sso_url %}<a class="btn" href="{{ sso_url }}/login">Đăng nhập SSO</a>{% endif %}
+        </div>
+        <div class="hero-meta">
+          <span><i></i>{{ profile.role }}</span>
+          <span>{{ profile.school }}</span>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="Tổng quan hệ thống">
+        <div class="panel-top"><span class="panel-kicker">PROJECT OVERVIEW</span><span class="panel-live"><i></i> 4 modules</span></div>
+        <div class="orbit-mark" aria-hidden="true">
+          <span class="orbit orbit-a"></span><span class="orbit orbit-b"></span>
+          <span class="orbit-core">ML</span><b class="orbit-node node-a">01</b><b class="orbit-node node-b">02</b><b class="orbit-node node-c">03</b><b class="orbit-node node-d">04</b>
+        </div>
+        <div class="panel-caption"><strong>Một nền tảng · Bốn ứng dụng</strong><span>SSO độc lập · API riêng · CSDL theo từng dự án</span></div>
+        <div class="panel-stats">
+          <div><b>04</b><span>Ứng dụng</span></div><div><b>01</b><span>SSO chung</span></div><div><b>API</b><span>Có xác thực</span></div>
+        </div>
+      </aside>
+    </div>
+    <div class="hero-bottom wrap"><span>SELECTED ACADEMIC PROJECTS</span><span>SCROLL TO EXPLORE ↓</span></div>
+  </section>
 
-<section id="about" class="block"><div class="wrap two">
-  <div>
-    <h2>Giới thiệu</h2>
-    <p>{{ profile.bio }}</p>
-    <p class="muted">{{ profile.school }}</p>
-  </div>
-  <div>
-    <h3>Kỹ năng</h3>
-    <ul class="chips">{% for s in profile.skills %}<li>{{ s }}</li>{% endfor %}</ul>
-    <h3>Liên hệ</h3>
-    <ul class="links">
-      {% if profile.links.github %}<li><a href="{{ profile.links.github }}" rel="noopener">GitHub</a></li>{% endif %}
-      {% if profile.links.email %}<li><a href="mailto:{{ profile.links.email }}">{{ profile.links.email }}</a></li>{% endif %}
-      {% if profile.links.linkedin %}<li><a href="{{ profile.links.linkedin }}" rel="noopener">LinkedIn</a></li>{% endif %}
-    </ul>
-  </div>
-</div></section>
+  <section id="about" class="block about-v2">
+    <div class="wrap about-layout">
+      <div class="section-intro"><p class="eyebrow">01 / ABOUT</p><h2>Xin chào,<br>đây là mình.</h2><p class="muted">Một góc nhìn ngắn về hành trình học tập và những gì mình đang xây dựng.</p></div>
+      <div class="about-content"><p class="about-text">{{ profile.bio }}</p><div class="about-school"><span class="mini-label">HỌC TẬP</span><strong>{{ profile.school }}</strong><span>{{ profile.role }}</span></div>
+        <div class="skill-block"><span class="mini-label">TECH STACK</span><ul class="chips">{% for s in profile.skills %}<li>{{ s }}</li>{% endfor %}</ul></div>
+        <div class="social-links">{% if profile.links.github %}<a href="{{ profile.links.github }}" rel="noopener">GitHub ↗</a>{% endif %}{% if profile.links.email %}<a href="mailto:{{ profile.links.email }}">Email ↗</a>{% endif %}{% if profile.links.linkedin %}<a href="{{ profile.links.linkedin }}" rel="noopener">LinkedIn ↗</a>{% endif %}</div>
+      </div>
+    </div>
+  </section>
 
-<section id="projects" class="block alt"><div class="wrap">
-  <div class="head-row">
-    <h2>Bốn dự án</h2>
-    <p class="muted">Máy chủ miễn phí ngủ khi lâu không ai dùng. Nếu thẻ báo "đang khởi động", lần mở đầu sẽ mất khoảng một phút.</p>
-  </div>
-  <div class="grid">
-  {% for p in projects %}
-    <article class="card p-{{ p.id }}" data-project="{{ p.id }}">
-      <header>
-        <span class="tag">{{ p.id | upper }}</span>
-        <span class="state" data-state="unknown" data-status="{{ p.id }}">Đang kiểm tra…</span>
-      </header>
-      <h3>{{ p.name }}</h3>
-      <p class="sub">{{ p.title }}</p>
-      <p>{{ p.problem }}</p>
-      <dl class="spec">
-        <div><dt>Mô hình</dt><dd>{{ p.model }}</dd></div>
-        <div><dt>Dữ liệu</dt><dd>{{ p.data }}</dd></div>
-        <div><dt>Cơ sở dữ liệu</dt><dd>{{ p.database }}</dd></div>
-      </dl>
-      <ul class="notes">{% for h in p.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
-      <ul class="chips small">{% for s in p.stack %}<li>{{ s }}</li>{% endfor %}</ul>
-      <footer>
-        <a class="btn primary" href="{{ links[p.id] }}" rel="noopener">Mở ứng dụng</a>
-        <a class="btn" href="{{ p.docs_url }}" rel="noopener">API</a>
-        <a class="btn" href="{{ p.repo_url }}" rel="noopener">Mã nguồn</a>
-        <span class="latency" data-latency="{{ p.id }}"></span>
-      </footer>
-    </article>
-  {% endfor %}
-  </div>
-</div></section>
-
-<section id="architecture" class="block"><div class="wrap">
-  <h2>Kiến trúc</h2>
-  <p class="lead sm">Mỗi khối là một dịch vụ độc lập. Web giới thiệu chỉ chứa đường dẫn, SSO lo xác thực. Một khối ngừng chạy chỉ làm mất phần việc của chính nó.</p>
-  <figure class="diagram">
-    <svg viewBox="0 0 960 470" role="img" aria-labelledby="dg-t dg-d">
-      <title id="dg-t">Sơ đồ kiến trúc</title>
-      <desc id="dg-d">Web giới thiệu liên kết tới bốn web dự án. SSO xác thực cho web, API mô hình và cơ sở dữ liệu của từng dự án.</desc>
-      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" class="arrowhead"/></marker></defs>
-      <g class="box hubbox"><rect x="300" y="8" width="300" height="50" rx="10"/><text x="450" y="30" class="t">Web giới thiệu</text><text x="450" y="48" class="s">Không đăng nhập · chỉ liên kết</text></g>
-      <path class="line dash" d="M300 33 H215 V{{ 90 + 3*90 + 16 }}"/>
-      <text x="205" y="80" class="s" text-anchor="end">liên kết</text>
-      <g class="box hubbox"><rect x="10" y="90" width="140" height="334" rx="12"/><text x="80" y="236" class="t">SSO</text><text x="80" y="258" class="s">đăng nhập · token</text><text x="80" y="276" class="s">API key · hạn mức</text></g>
-      {% for p in projects %}{% set y = 90 + loop.index0 * 90 %}
-      <rect x="235" y="{{ y }}" width="715" height="70" rx="12" class="grp"/>
-      <g class="box svc p-{{ p.id }}">
-        <rect x="262" y="{{ y + 10 }}" width="170" height="50" rx="8"/><text x="347" y="{{ y + 31 }}" class="t">Web {{ p.id | upper }}</text><text x="347" y="{{ y + 48 }}" class="s">{{ p.name }}</text>
-        <rect x="492" y="{{ y + 10 }}" width="200" height="50" rx="8"/><text x="592" y="{{ y + 31 }}" class="t">API + mô hình</text><text x="592" y="{{ y + 48 }}" class="s">triển khai riêng</text>
-        <rect x="752" y="{{ y + 10 }}" width="170" height="50" rx="8"/><text x="837" y="{{ y + 31 }}" class="t">CSDL</text><text x="837" y="{{ y + 48 }}" class="s">riêng</text>
-      </g>
-      <path class="line" d="M432 {{ y + 35 }} H490" marker-end="url(#ah)"/><path class="line" d="M692 {{ y + 35 }} H750" marker-end="url(#ah)"/>
-      <path class="line dash" d="M215 {{ y + 16 }} H260" marker-end="url(#ah)"/>
-      <path class="line strong" d="M150 {{ y + 52 }} H233" marker-end="url(#ah)"/>
+  <section id="projects" class="block projects-v2">
+    <div class="wrap">
+      <div class="projects-heading"><div><p class="eyebrow">02 / SELECTED WORK</p><h2>Bốn dự án,<br> bốn bài toán thực tế.</h2></div><p class="muted heading-note">Từ phân loại dữ liệu, hỗ trợ phân tích y sinh, dự báo chất lượng không khí đến hệ thống gợi ý phim.</p></div>
+      <div class="project-grid">
+      {% for p in projects %}
+        <article class="project-card p-{{ p.id }}" data-project="{{ p.id }}">
+          <div class="project-card-top"><span class="project-index">{{ "%02d" | format(loop.index) }} / {{ p.id | upper }}</span><span class="state" data-state="unknown" data-status="{{ p.id }}">Đang kiểm tra…</span></div>
+          <div class="project-symbol symbol-{{ p.id }}" aria-hidden="true">{% if p.id == "da1" %}I{% elif p.id == "da2" %}O{% elif p.id == "da3" %}AQ{% else %}M{% endif %}</div>
+          <h3>{{ p.name }}</h3><p class="project-title">{{ p.title }}</p><p class="project-problem">{{ p.problem }}</p>
+          <div class="project-detail"><span class="mini-label">MÔ HÌNH / PHƯƠNG PHÁP</span><p>{{ p.model }}</p></div>
+          <div class="project-detail"><span class="mini-label">DỮ LIỆU</span><p>{{ p.data }}</p></div>
+          <ul class="project-highlights">{% for h in p.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+          <ul class="chips project-chips">{% for s in p.stack %}<li>{{ s }}</li>{% endfor %}</ul>
+          <div class="project-footer"><a class="btn primary" href="{{ links[p.id] }}" rel="noopener">Mở ứng dụng ↗</a><a class="text-link" href="{{ p.repo_url }}" rel="noopener">Source code ↗</a><a class="text-link" href="{{ p.docs_url }}" rel="noopener">API docs ↗</a></div>
+        </article>
       {% endfor %}
-      <text x="192" y="{{ 90 + 52 - 8 }}" class="s" text-anchor="middle">xác thực</text>
-    </svg>
-  </figure>
-  {% if sso_url %}<p class="muted">Dịch vụ SSO: <span class="state" data-state="unknown" data-status="sso">Đang kiểm tra…</span> <a href="{{ sso_url }}" rel="noopener">Mở SSO</a></p>{% endif %}
-  <ol class="flow">
-    <li><b>Xem trang giới thiệu không cần đăng nhập.</b> Chỉ khi dùng một dịch vụ mới cần đăng nhập hoặc đăng ký ở SSO.</li>
-    <li><b>Đăng nhập một lần.</b> Bấm "Mở ứng dụng" từ đây, nếu bạn đã đăng nhập ở SSO thì vào thẳng, không hỏi lại.</li>
-    <li><b>API không mở công khai.</b> Bên thứ ba lấy API key ở SSO, đổi lấy token ngắn hạn theo từng dự án và có hạn mức mỗi ngày.</li>
-    <li><b>Một khối hỏng không kéo sập cả hệ thống.</b> Trang này dựng sẵn nên vẫn hiện khi SSO chết. Các dự án giữ khóa công khai trong bộ nhớ đệm và có tài khoản nội bộ dự phòng.</li>
-  </ol>
-</div></section>
+      </div>
+      <p class="availability-note">Lưu ý: dịch vụ Render miễn phí có thể cần một khoảng thời gian khởi động sau khi không được truy cập.</p>
+    </div>
+  </section>
+
+  <section id="architecture" class="block architecture-v2">
+    <div class="wrap">
+      <div class="projects-heading"><div><p class="eyebrow">03 / SYSTEM DESIGN</p><h2>Không chỉ là 4 website.<br>Là một hệ thống.</h2></div><p class="muted heading-note">Các thành phần được tách thành dịch vụ độc lập để dễ triển khai, bảo trì và giới hạn sự cố.</p></div>
+      <div class="architecture-board">
+        <div class="arch-top"><span class="arch-icon">P</span><div><b>ML PORTAL</b><small>Trang giới thiệu · Không yêu cầu đăng nhập</small></div><span class="arch-tag">PUBLIC</span></div>
+        <div class="arch-connector"><span>Điều hướng tới ứng dụng</span></div>
+        <div class="arch-sso"><div><span class="arch-icon">S</span><div><b>SSO SERVICE</b><small>Đăng ký · Đăng nhập · Cấp token · API key</small></div></div><span class="arch-tag">AUTHENTICATION</span></div>
+        <div class="arch-connector"><span>Xác thực theo từng ứng dụng</span></div>
+        <div class="arch-modules">
+          {% for p in projects %}<div class="arch-module p-{{ p.id }}"><span class="arch-number">{{ p.id | upper }}</span><b>{{ p.name }}</b><small>Web app + API</small><small>{{ p.database }}</small></div>{% endfor %}
+        </div>
+        <div class="arch-foot"><span><i></i> Dịch vụ triển khai độc lập</span><span>API được bảo vệ bằng xác thực</span><span>CSDL tách biệt theo dự án</span></div>
+      </div>
+      <div class="architecture-copy"><div><span class="mini-label">01 — ONE LOGIN</span><p>Người dùng đăng nhập tại SSO một lần, sau đó có thể truy cập các ứng dụng đã tích hợp mà không phải nhập lại thông tin ở từng nơi.</p></div><div><span class="mini-label">02 — API SECURITY</span><p>API có thể yêu cầu token phù hợp với từng dự án; API key dành cho bên tích hợp được quản lý tại dịch vụ SSO.</p></div><div><span class="mini-label">03 — FAULT ISOLATION</span><p>Portal, SSO và từng ứng dụng có vòng đời riêng. Một module gặp sự cố không đồng nghĩa toàn bộ nền tảng phải dừng.</p></div></div>
+      {% if sso_url %}<div class="sso-cta"><div><span class="mini-label">CENTRAL AUTHENTICATION</span><h3>Tài khoản chung cho các ứng dụng.</h3><p>Đăng nhập hoặc tạo tài khoản tại dịch vụ SSO độc lập.</p></div><a class="btn primary" href="{{ sso_url }}/login">Mở trang SSO ↗</a></div>{% endif %}
+    </div>
+  </section>
 </main>
 {% endblock %}
