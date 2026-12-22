@@ -1,0 +1,6 @@
+[
+  {"scope": "da1:predict",   "audience": "da1", "label": "Iris: dự đoán loài, chẩn đoán bệnh, chat tư vấn"},
+  {"scope": "da2:predict",   "audience": "da2", "label": "OncoCare: dự đoán khối u (đơn lẻ và theo lô)"},
+  {"scope": "da3:forecast",  "audience": "da3", "label": "Air Quality: dự báo PM2.5, kịch bản giả định"},
+  {"scope": "da4:recommend", "audience": "da4", "label": "MovieMatch: gợi ý phim tương tự"}
+]

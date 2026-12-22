@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Tài khoản · Tài khoản chung{% endblock %}
+{% block body %}
+<main class="auth wrap wide-col">
+  <div class="panel">
+    <h1>Tài khoản</h1>
+    <p class="muted">Đăng nhập với tên <b>{{ user.username }}</b></p>
+    {% if msg %}<p class="note" role="status">{{ msg }}</p>{% endif %}
+    <h3>Ứng dụng đã dùng</h3>
+    {% if apps %}<ul class="applist">{% for a in apps %}<li><span>{{ a.name }}</span><time>{{ a.last_login }}</time></li>{% endfor %}</ul>
+    {% else %}<p class="muted">Chưa đăng nhập vào ứng dụng nào.</p>{% endif %}
+  </div>
+  <form class="panel" method="post" action="/account/name"><h3>Tên hiển thị</h3>
+    <label>Tên<input name="display_name" value="{{ user.display_name }}" maxlength="40" required></label>
+    <button class="btn" type="submit">Lưu tên</button></form>
+  <form class="panel" method="post" action="/account/password"><h3>Đổi mật khẩu</h3>
+    <label>Mật khẩu hiện tại<input name="current" type="password" autocomplete="current-password" required></label>
+    <label>Mật khẩu mới<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+    <label>Nhập lại<input name="confirm" type="password" autocomplete="new-password" required></label>
+    <button class="btn" type="submit">Đổi mật khẩu</button></form>
+  <form method="post" action="/logout"><button class="btn danger" type="submit">Đăng xuất</button></form>
+</main>
+{% endblock %}

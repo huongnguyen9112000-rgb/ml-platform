@@ -1,0 +1,14 @@
+[
+  {"client_id": "da1", "name": "Iris", "app_url": "https://iris-bz5q.onrender.com",
+   "redirect_uris": ["https://iris-bz5q.onrender.com/sso/callback", "http://127.0.0.1:8001/sso/callback"],
+   "logout_uris": ["https://iris-bz5q.onrender.com/"]},
+  {"client_id": "da2", "name": "OncoCare", "app_url": "https://oncocare-svm-app.onrender.com",
+   "redirect_uris": ["https://oncocare-svm-app.onrender.com/sso/callback", "http://127.0.0.1:8002/sso/callback"],
+   "logout_uris": ["https://oncocare-svm-app.onrender.com/"]},
+  {"client_id": "da3", "name": "Air Quality Forecast", "app_url": "https://airqualityforecastplatform.onrender.com",
+   "redirect_uris": ["https://airqualityforecastplatform.onrender.com/sso/callback", "http://127.0.0.1:8003/sso/callback"],
+   "logout_uris": ["https://airqualityforecastplatform.onrender.com/"]},
+  {"client_id": "da4", "name": "MovieMatch", "app_url": "https://moviematch-api-3ir9.onrender.com",
+   "redirect_uris": ["https://moviematch-api-3ir9.onrender.com/sso/callback", "http://127.0.0.1:8004/sso/callback"],
+   "logout_uris": ["https://moviematch-api-3ir9.onrender.com/"]}
+]

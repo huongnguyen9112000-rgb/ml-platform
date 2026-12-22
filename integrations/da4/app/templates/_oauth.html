@@ -1,0 +1,14 @@
+{% if providers %}
+<div class="or"><span>hoặc</span></div>
+<div class="social">
+  {% for key, label in providers %}
+  <a class="social-btn {{ key }}" href="/auth/{{ key }}?next={{ next | urlencode }}"><b>{{ label[:1] | lower if key == 'facebook' else label[:1] }}</b>Tiếp tục với {{ label }}</a>
+  {% endfor %}
+</div>
+{% endif %}
+{% if HUB_ENABLED %}
+{% if not providers %}<div class="or"><span>hoặc</span></div>{% endif %}
+<div class="social" style="margin-top:10px">
+  <a class="social-btn hub" href="/sso/login?next={{ next | urlencode }}"><b>H</b>Tiếp tục với tài khoản chung</a>
+</div>
+{% endif %}

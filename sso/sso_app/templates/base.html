@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Tài khoản chung{% endblock %}</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ccircle cx='16' cy='13' r='5' fill='white'/%3E%3Cpath d='M7 27c1-6 5-8 9-8s8 2 9 8z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/ui.css?v=2">
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true"></span><span class="bname">Tài khoản chung</span></a>
+  <nav class="menu" aria-label="Chính">
+    <a href="/">Ứng dụng</a>
+    <a href="/developer">API cho nhà phát triển</a>
+    {% if PORTAL_URL %}<a href="{{ PORTAL_URL }}" rel="noopener">Trang giới thiệu</a>{% endif %}
+  </nav>
+  <div class="account">
+    {% if user %}
+      <details><summary><span class="avatar">{{ user.display_name[:1] | upper }}</span><span>{{ user.display_name }}</span></summary>
+        <div class="dropdown"><a href="/account">Tài khoản</a><a href="/developer">API key</a>
+          <form method="post" action="/logout"><button type="submit">Đăng xuất</button></form></div></details>
+    {% else %}
+      <a class="btn" href="/login">Đăng nhập</a><a class="btn primary" href="/register">Đăng ký</a>
+    {% endif %}
+  </div>
+</div></header>
+{% block body %}{% endblock %}
+<footer class="foot"><div class="wrap"><span>Một tài khoản dùng cho mọi dự án. Dịch vụ SSO chạy độc lập với các ứng dụng.</span><a href="/docs">API của SSO</a></div></footer>
+</body>
+</html>

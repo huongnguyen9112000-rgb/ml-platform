@@ -1,0 +1,14 @@
+fastapi==0.165.1
+uvicorn[standard]==0.55.0
+pandas==3.1.2
+numpy==2.5.5
+pyarrow==26.0.1
+scikit-learn==1.9.1
+joblib==1.6.0
+httpx==0.29.0
+jinja2==3.1.6
+pydantic==2.14.4
+opentelemetry-api<1.46
+pytest
+pytest-asyncio
+PyJWT[crypto]==2.10.1

@@ -1,0 +1,13 @@
+{
+  "name": "Họ và tên của bạn",
+  "role": "Sinh viên · Học máy và kỹ thuật dữ liệu",
+  "school": "Tên trường / lớp của bạn",
+  "tagline": "Bốn ứng dụng học máy, mỗi ứng dụng là một dịch vụ độc lập, dùng chung một tài khoản.",
+  "bio": "Viết 2–3 câu giới thiệu bản thân ở đây: bạn học gì, quan tâm lĩnh vực nào, và điều bạn muốn thể hiện qua bốn đồ án này.",
+  "skills": ["Python", "scikit-learn", "FastAPI", "PostgreSQL", "SQLite", "Docker", "Git", "Render"],
+  "links": {
+    "github": "https://github.com/huongnguyen9112000-rgb",
+    "email": "",
+    "linkedin": ""
+  }
+}

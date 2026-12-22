@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block body %}
+<main>
+<section class="hero"><div class="wrap">
+  {% if user %}
+    <p class="eyebrow">Đã đăng nhập</p>
+    <h1>Xin chào, {{ user.display_name }}</h1>
+    <p class="lead">Bấm vào một ứng dụng để vào thẳng, không phải đăng nhập lại.</p>
+  {% else %}
+    <p class="eyebrow">Đăng nhập một lần</p>
+    <h1>Một tài khoản cho cả bốn ứng dụng</h1>
+    <p class="lead">Đăng ký hoặc đăng nhập ở đây, sau đó mở ứng dụng nào cũng được nhận ra ngay.</p>
+    <div class="cta"><a class="btn primary" href="/register">Tạo tài khoản</a><a class="btn" href="/login">Đăng nhập</a></div>
+  {% endif %}
+</div></section>
+<section class="block"><div class="wrap">
+  <div class="grid apps">
+  {% for a in apps %}
+    <article class="card p-{{ a.id }}">
+      <header><span class="tag">{{ a.id | upper }}</span></header>
+      <h3>{{ a.name }}</h3>
+      <footer>
+        {% if user %}<a class="btn primary" href="{{ a.url }}" rel="noopener">Mở {{ a.name }}</a>
+        {% else %}<a class="btn" href="/login?next=/">Đăng nhập để mở</a>{% endif %}
+      </footer>
+    </article>
+  {% endfor %}
+  </div>
+  <p class="muted" style="margin-top:20px">Bạn là nhà phát triển và muốn gọi API mô hình từ chương trình của mình? Xem <a href="/developer">API cho nhà phát triển</a>.</p>
+</div></section>
+</main>
+{% endblock %}

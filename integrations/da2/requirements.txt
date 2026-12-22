@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+scikit-learn==1.9.1
+numpy
+joblib
+pydantic
+psycopg2-binary
+PyJWT[crypto]

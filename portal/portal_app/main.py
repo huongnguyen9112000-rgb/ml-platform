@@ -1,0 +1,82 @@
+"""Web giới thiệu: trang tĩnh dựng sẵn + bảng trạng thái. Không đăng nhập, không DB, không phụ thuộc SSO để hiển thị."""
+import hashlib
+from contextlib import asynccontextmanager
+from pathlib import Path
+
+from fastapi import FastAPI, Request
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import HTMLResponse, Response
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+
+from portal_app import config, status
+
+BASE = Path(__file__).resolve().parent
+PROFILE = config.load_json("profile.json")
+PROJECTS = config.load_json("projects.json")
+# SSO cũng được theo dõi như một dịch vụ độc lập, hiển thị cùng các dự án
+SERVICES = ([{"id": "sso", "name": "SSO", "app_url": config.SSO_URL, "health_path": "/health"}]
+            if config.SSO_URL else [])
+templates = Jinja2Templates(directory=BASE / "templates")
+_HOME = {"html": "", "etag": ""}
+
+
+def app_link(p: dict) -> str:
+    if config.SSO_URL and config.SSO_LINK:
+        return p["app_url"].rstrip("/") + "/sso/login?silent=1&next=/"
+    return p["app_url"]
+
+
+def render_home() -> None:
+    html = templates.get_template("home.html").render(
+        profile=PROFILE, projects=PROJECTS, sso_url=config.SSO_URL,
+        links={p["id"]: app_link(p) for p in PROJECTS})
+    _HOME["html"] = html
+    _HOME["etag"] = '"' + hashlib.sha256(html.encode()).hexdigest()[:16] + '"'
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    render_home()
+    yield
+    if status._CLIENT:
+        await status._CLIENT.aclose()
+
+
+app = FastAPI(title="Web giới thiệu", description="Giới thiệu bản thân và bốn dự án học máy.",
+              version="2.0.0", lifespan=lifespan)
+app.add_middleware(GZipMiddleware, minimum_size=800)
+app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
+
+
+@app.middleware("http")
+async def headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "same-origin")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    if request.url.path.startswith("/static/"):
+        response.headers["Cache-Control"] = "public, max-age=86400"
+    return response
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def home(request: Request):
+    if request.headers.get("if-none-match") == _HOME["etag"]:
+        return Response(status_code=304, headers={"ETag": _HOME["etag"]})
+    return HTMLResponse(_HOME["html"], headers={"ETag": _HOME["etag"], "Cache-Control": "public, max-age=60"})
+
+
+@app.get("/api/projects", tags=["Portal"])
+def projects():
+    return {"profile": PROFILE, "projects": PROJECTS}
+
+
+@app.get("/api/status", tags=["Portal"])
+async def api_status():
+    return {"projects": await status.get_status(PROJECTS + SERVICES)}
+
+
+@app.get("/health", tags=["Portal"])
+def health():
+    return {"status": "ok"}

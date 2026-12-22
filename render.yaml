@@ -1,0 +1,28 @@
+# Blueprint cho hai dịch vụ độc lập trong cùng một kho mã. Mỗi dịch vụ có thư mục gốc, bản dựng và vòng đời riêng.
+services:
+  - type: web
+    name: ml-sso
+    runtime: python
+    plan: free
+    rootDir: sso
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn sso_app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    envVars:
+      - {key: DATABASE_URL, sync: false}
+      - {key: PUBLIC_URL, sync: false}
+      - {key: PORTAL_URL, sync: false}
+      - {key: SSO_SECRET_DA1, sync: false}
+      - {key: SSO_SECRET_DA2, sync: false}
+      - {key: SSO_SECRET_DA3, sync: false}
+      - {key: SSO_SECRET_DA4, sync: false}
+  - type: web
+    name: ml-portal
+    runtime: python
+    plan: free
+    rootDir: portal
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn portal_app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    envVars:
+      - {key: SSO_URL, sync: false}

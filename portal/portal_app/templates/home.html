@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block body %}
+<main>
+<section class="hero"><div class="wrap">
+  <p class="eyebrow">{{ profile.role }}</p>
+  <h1>{{ profile.name }}</h1>
+  <p class="lead">{{ profile.tagline }}</p>
+  <div class="cta">
+    <a class="btn primary" href="#projects">Xem 4 dự án</a>
+    {% if sso_url %}<a class="btn" href="{{ sso_url }}/register">Tạo tài khoản chung</a>{% endif %}
+  </div>
+  <dl class="facts">
+    <div><dt>4</dt><dd>ứng dụng học máy</dd></div>
+    <div><dt>1</dt><dd>tài khoản dùng chung</dd></div>
+    <div><dt>4</dt><dd>API và cơ sở dữ liệu tách biệt</dd></div><div><dt>1</dt><dd>dịch vụ SSO độc lập</dd></div>
+  </dl>
+</div></section>
+
+<section id="about" class="block"><div class="wrap two">
+  <div>
+    <h2>Giới thiệu</h2>
+    <p>{{ profile.bio }}</p>
+    <p class="muted">{{ profile.school }}</p>
+  </div>
+  <div>
+    <h3>Kỹ năng</h3>
+    <ul class="chips">{% for s in profile.skills %}<li>{{ s }}</li>{% endfor %}</ul>
+    <h3>Liên hệ</h3>
+    <ul class="links">
+      {% if profile.links.github %}<li><a href="{{ profile.links.github }}" rel="noopener">GitHub</a></li>{% endif %}
+      {% if profile.links.email %}<li><a href="mailto:{{ profile.links.email }}">{{ profile.links.email }}</a></li>{% endif %}
+      {% if profile.links.linkedin %}<li><a href="{{ profile.links.linkedin }}" rel="noopener">LinkedIn</a></li>{% endif %}
+    </ul>
+  </div>
+</div></section>
+
+<section id="projects" class="block alt"><div class="wrap">
+  <div class="head-row">
+    <h2>Bốn dự án</h2>
+    <p class="muted">Máy chủ miễn phí ngủ khi lâu không ai dùng. Nếu thẻ báo "đang khởi động", lần mở đầu sẽ mất khoảng một phút.</p>
+  </div>
+  <div class="grid">
+  {% for p in projects %}
+    <article class="card p-{{ p.id }}" data-project="{{ p.id }}">
+      <header>
+        <span class="tag">{{ p.id | upper }}</span>
+        <span class="state" data-state="unknown" data-status="{{ p.id }}">Đang kiểm tra…</span>
+      </header>
+      <h3>{{ p.name }}</h3>
+      <p class="sub">{{ p.title }}</p>
+      <p>{{ p.problem }}</p>
+      <dl class="spec">
+        <div><dt>Mô hình</dt><dd>{{ p.model }}</dd></div>
+        <div><dt>Dữ liệu</dt><dd>{{ p.data }}</dd></div>
+        <div><dt>Cơ sở dữ liệu</dt><dd>{{ p.database }}</dd></div>
+      </dl>
+      <ul class="notes">{% for h in p.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+      <ul class="chips small">{% for s in p.stack %}<li>{{ s }}</li>{% endfor %}</ul>
+      <footer>
+        <a class="btn primary" href="{{ links[p.id] }}" rel="noopener">Mở ứng dụng</a>
+        <a class="btn" href="{{ p.docs_url }}" rel="noopener">API</a>
+        <a class="btn" href="{{ p.repo_url }}" rel="noopener">Mã nguồn</a>
+        <span class="latency" data-latency="{{ p.id }}"></span>
+      </footer>
+    </article>
+  {% endfor %}
+  </div>
+</div></section>
+
+<section id="architecture" class="block"><div class="wrap">
+  <h2>Kiến trúc</h2>
+  <p class="lead sm">Mỗi khối là một dịch vụ độc lập. Web giới thiệu chỉ chứa đường dẫn, SSO lo xác thực. Một khối ngừng chạy chỉ làm mất phần việc của chính nó.</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 960 470" role="img" aria-labelledby="dg-t dg-d">
+      <title id="dg-t">Sơ đồ kiến trúc</title>
+      <desc id="dg-d">Web giới thiệu liên kết tới bốn web dự án. SSO xác thực cho web, API mô hình và cơ sở dữ liệu của từng dự án.</desc>
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" class="arrowhead"/></marker></defs>
+      <g class="box hubbox"><rect x="300" y="8" width="300" height="50" rx="10"/><text x="450" y="30" class="t">Web giới thiệu</text><text x="450" y="48" class="s">Không đăng nhập · chỉ liên kết</text></g>
+      <path class="line dash" d="M300 33 H215 V{{ 90 + 3*90 + 16 }}"/>
+      <text x="205" y="80" class="s" text-anchor="end">liên kết</text>
+      <g class="box hubbox"><rect x="10" y="90" width="140" height="334" rx="12"/><text x="80" y="236" class="t">SSO</text><text x="80" y="258" class="s">đăng nhập · token</text><text x="80" y="276" class="s">API key · hạn mức</text></g>
+      {% for p in projects %}{% set y = 90 + loop.index0 * 90 %}
+      <rect x="235" y="{{ y }}" width="715" height="70" rx="12" class="grp"/>
+      <g class="box svc p-{{ p.id }}">
+        <rect x="262" y="{{ y + 10 }}" width="170" height="50" rx="8"/><text x="347" y="{{ y + 31 }}" class="t">Web {{ p.id | upper }}</text><text x="347" y="{{ y + 48 }}" class="s">{{ p.name }}</text>
+        <rect x="492" y="{{ y + 10 }}" width="200" height="50" rx="8"/><text x="592" y="{{ y + 31 }}" class="t">API + mô hình</text><text x="592" y="{{ y + 48 }}" class="s">triển khai riêng</text>
+        <rect x="752" y="{{ y + 10 }}" width="170" height="50" rx="8"/><text x="837" y="{{ y + 31 }}" class="t">CSDL</text><text x="837" y="{{ y + 48 }}" class="s">riêng</text>
+      </g>
+      <path class="line" d="M432 {{ y + 35 }} H490" marker-end="url(#ah)"/><path class="line" d="M692 {{ y + 35 }} H750" marker-end="url(#ah)"/>
+      <path class="line dash" d="M215 {{ y + 16 }} H260" marker-end="url(#ah)"/>
+      <path class="line strong" d="M150 {{ y + 52 }} H233" marker-end="url(#ah)"/>
+      {% endfor %}
+      <text x="192" y="{{ 90 + 52 - 8 }}" class="s" text-anchor="middle">xác thực</text>
+    </svg>
+  </figure>
+  {% if sso_url %}<p class="muted">Dịch vụ SSO: <span class="state" data-state="unknown" data-status="sso">Đang kiểm tra…</span> <a href="{{ sso_url }}" rel="noopener">Mở SSO</a></p>{% endif %}
+  <ol class="flow">
+    <li><b>Xem trang giới thiệu không cần đăng nhập.</b> Chỉ khi dùng một dịch vụ mới cần đăng nhập hoặc đăng ký ở SSO.</li>
+    <li><b>Đăng nhập một lần.</b> Bấm "Mở ứng dụng" từ đây, nếu bạn đã đăng nhập ở SSO thì vào thẳng, không hỏi lại.</li>
+    <li><b>API không mở công khai.</b> Bên thứ ba lấy API key ở SSO, đổi lấy token ngắn hạn theo từng dự án và có hạn mức mỗi ngày.</li>
+    <li><b>Một khối hỏng không kéo sập cả hệ thống.</b> Trang này dựng sẵn nên vẫn hiện khi SSO chết. Các dự án giữ khóa công khai trong bộ nhớ đệm và có tài khoản nội bộ dự phòng.</li>
+  </ol>
+</div></section>
+</main>
+{% endblock %}

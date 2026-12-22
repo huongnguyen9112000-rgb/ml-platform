@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Đăng ký · Tài khoản chung{% endblock %}
+{% block body %}
+<main class="auth wrap"><form class="panel" method="post" action="/register" autocomplete="on">
+  <h1>Tạo tài khoản</h1>
+  <p class="muted">Tài khoản này dùng được ở cả bốn ứng dụng.</p>
+  {% if error %}<p class="err" role="alert">{{ error }}</p>{% endif %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <label>Tên đăng nhập<input name="username" value="{{ username }}" autocomplete="username" required minlength="3" maxlength="30" autofocus><small>3–30 ký tự: chữ không dấu, số, _ hoặc dấu chấm</small></label>
+  <label>Tên hiển thị<input name="display_name" value="{{ display_name }}" maxlength="40" autocomplete="name"><small>Không bắt buộc</small></label>
+  <label>Mật khẩu<input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128"><small>Ít nhất 8 ký tự</small></label>
+  <label>Nhập lại mật khẩu<input name="confirm" type="password" autocomplete="new-password" required maxlength="128"></label>
+  <button class="btn primary wide" type="submit">Đăng ký</button>
+  <p class="alt-link">Đã có tài khoản? <a href="/login?next={{ next | urlencode }}">Đăng nhập</a></p>
+</form></main>
+{% endblock %}

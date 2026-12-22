@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}API cho nhà phát triển · Tài khoản chung{% endblock %}
+{% block body %}
+<main class="wrap dev">
+  <h1>API cho nhà phát triển</h1>
+  <p class="lead sm">API của các mô hình không mở công khai. Bên thứ ba cần một API key, đổi lấy token ngắn hạn ({{ ttl // 60 }} phút) có quyền (scope) cho đúng một dự án, rồi gửi token đó kèm mỗi lần gọi. Mỗi key có hạn mức {{ limit }} lần cấp token mỗi ngày.</p>
+
+  {% if error %}<p class="err" role="alert">{{ error }}</p>{% endif %}
+  {% if new_key %}
+  <div class="panel secret" role="status">
+    <h3>Key "{{ new_key.name }}" đã tạo</h3>
+    <p>Sao chép <b>secret</b> ngay bây giờ. Hệ thống chỉ hiện nó một lần và không lưu bản gốc.</p>
+    <dl class="kv"><dt>client_id</dt><dd><code>{{ new_key.client_id }}</code></dd><dt>client_secret</dt><dd><code>{{ new_key.secret }}</code></dd></dl>
+  </div>
+  {% endif %}
+
+  <div class="two">
+    <form class="panel" method="post" action="/developer/keys">
+      <h3>Tạo API key</h3>
+      <label>Tên gợi nhớ<input name="name" maxlength="40" required placeholder="Ví dụ: ứng dụng của nhóm A"></label>
+      <fieldset><legend>Quyền</legend>
+        {% for s in scopes %}<label class="check"><input type="checkbox" name="scope" value="{{ s.scope }}"> <span><code>{{ s.scope }}</code> {{ s.label }}</span></label>{% endfor %}
+      </fieldset>
+      <button class="btn primary" type="submit">Tạo key</button>
+      <p class="muted small">Tối đa {{ max_keys }} key mỗi tài khoản.</p>
+    </form>
+
+    <div class="panel">
+      <h3>Cách gọi</h3>
+<pre class="code">1. Lấy token
+curl -X POST {{ sso_url }}/sso/token \
+  -d grant_type=client_credentials \
+  -d client_id=ak_xxxxxxxx \
+  -d client_secret=sk_xxxxxxxx \
+  -d scope=da2:predict
+
+2. Gọi API của dự án
+curl -X POST https://oncocare-svm-app.onrender.com/predict \
+  -H "Authorization: Bearer &lt;access_token&gt;" \
+  -H "Content-Type: application/json" -d '{...}'</pre>
+      <p class="muted small">Token chỉ có hiệu lực ở dự án khớp với scope. Hết hạn thì xin token mới.</p>
+    </div>
+  </div>
+
+  <h2>Key của bạn</h2>
+  {% if keys %}
+  <div class="tablewrap"><table>
+    <thead><tr><th>Tên</th><th>client_id</th><th>Quyền</th><th>Hôm nay</th><th>Dùng lần cuối</th><th></th></tr></thead>
+    <tbody>{% for k in keys %}
+      <tr><td>{{ k.name }}</td><td><code>{{ k.client_id }}</code></td>
+          <td>{% for s in k.scopes %}<code>{{ s }}</code> {% endfor %}</td>
+          <td>{{ k.today }} / {{ limit }}</td><td>{{ k.last_used }}</td>
+          <td><form method="post" action="/developer/revoke"><input type="hidden" name="client_id" value="{{ k.client_id }}"><button class="btn danger sm" type="submit">Thu hồi</button></form></td></tr>
+    {% endfor %}</tbody></table></div>
+  {% else %}<p class="muted">Bạn chưa có key nào.</p>{% endif %}
+</main>
+{% endblock %}
