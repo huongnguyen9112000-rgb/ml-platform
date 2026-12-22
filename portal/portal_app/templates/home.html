@@ -1,40 +1,39 @@
 {% extends "base.html" %}
 {% block body %}
 <main>
-  <section class="hero hero-v2">
-    <div class="wrap hero-layout">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> MACHINE LEARNING PORTFOLIO</p>
-        <h1>{{ profile.name }}<br><span class="hero-accent">Data · Models · Products</span></h1>
-        <p class="lead">{{ profile.tagline }}</p>
-        <p class="hero-bio">{{ profile.bio }}</p>
-        <div class="cta">
-          <a class="btn primary" href="#projects">Khám phá 4 dự án <span aria-hidden="true">↗</span></a>
-          {% if sso_url %}<a class="btn" href="{{ sso_url }}/login">Đăng nhập SSO</a>{% endif %}
+  <section class="hero hero-v2 editorial-hero">
+    <div class="wrap editorial-wrap">
+      <div class="editorial-kicker"><span>THE PERSONAL JOURNAL</span><span>DA NANG · VIET NAM · 2026</span></div>
+      <div class="editorial-grid">
+        <div class="editorial-copy">
+          <p class="eyebrow">DATA SCIENCE STUDENT / 24CKDL</p>
+          <h1>A little data,<br><em>a lot of</em><br>curiosity<span class="pink-dot">.</span></h1>
+          <p class="lead">{{ profile.tagline }}</p>
+          <div class="editorial-actions">
+            <a class="btn primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+            {% if sso_url %}<a class="editorial-link" href="{{ sso_url }}/login">Đăng nhập SSO ↗</a>{% endif %}
+          </div>
+          <div class="editorial-note"><span class="note-star">✳</span><span>Learning in public.<br>Building with data.</span></div>
         </div>
-        <div class="hero-meta">
-          <span><i></i>{{ profile.role }}</span>
-          <span>{{ profile.school }}</span>
+        <div class="editorial-visual" aria-label="Ảnh minh họa phong cách editorial">
+          <div class="editorial-photo photo-main">
+            <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1100&q=85" alt="Ảnh thời trang editorial ngoài trời">
+            <span class="photo-caption">FIG. 01 — THE CREATIVE SIDE</span>
+          </div>
+          <div class="editorial-photo photo-small">
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=85" alt="Ảnh lookbook thời trang">
+          </div>
+          <div class="editorial-sticker">DATA<br>MEETS<br>DESIGN ✳</div>
+          <div class="editorial-index">PORTFOLIO<br>ISSUE Nº 01</div>
         </div>
       </div>
-      <aside class="hero-panel" aria-label="Tổng quan hệ thống">
-        <div class="panel-top"><span class="panel-kicker">PROJECT OVERVIEW</span><span class="panel-live"><i></i> 4 modules</span></div>
-        <div class="orbit-mark" aria-hidden="true">
-          <span class="orbit orbit-a"></span><span class="orbit orbit-b"></span>
-          <span class="orbit-core">ML</span><b class="orbit-node node-a">01</b><b class="orbit-node node-b">02</b><b class="orbit-node node-c">03</b><b class="orbit-node node-d">04</b>
-        </div>
-        <div class="panel-caption"><strong>Một nền tảng · Bốn ứng dụng</strong><span>SSO độc lập · API riêng · CSDL theo từng dự án</span></div>
-        <div class="panel-stats">
-          <div><b>04</b><span>Ứng dụng</span></div><div><b>01</b><span>SSO chung</span></div><div><b>API</b><span>Có xác thực</span></div>
-        </div>
-      </aside>
+      <div class="editorial-marquee"><span>DATA · MODELS · IDEAS · CREATIVE THINKING ·</span><span>DATA · MODELS · IDEAS · CREATIVE THINKING ·</span></div>
     </div>
-    <div class="hero-bottom wrap"><span>SELECTED ACADEMIC PROJECTS</span><span>SCROLL TO EXPLORE ↓</span></div>
   </section>
 
   <section id="about" class="block about-v2">
     <div class="wrap about-layout">
-      <div class="section-intro"><p class="eyebrow">01 / ABOUT</p><h2>Xin chào,<br>đây là mình.</h2><p class="muted">Một góc nhìn ngắn về hành trình học tập và những gì mình đang xây dựng.</p></div>
+      <div class="section-intro"><p class="eyebrow">01 / ABOUT</p><h2>Nguyễn Thị<br>Lan Hương.</h2><p class="muted">Một góc nhìn ngắn về hành trình học tập và những gì mình đang xây dựng.</p></div>
       <div class="about-content"><p class="about-text">{{ profile.bio }}</p><div class="about-school"><span class="mini-label">HỌC TẬP</span><strong>{{ profile.school }}</strong><span>{{ profile.role }}</span></div>
         <div class="skill-block"><span class="mini-label">TECH STACK</span><ul class="chips">{% for s in profile.skills %}<li>{{ s }}</li>{% endfor %}</ul></div>
         <div class="social-links">{% if profile.links.github %}<a href="{{ profile.links.github }}" rel="noopener">GitHub ↗</a>{% endif %}{% if profile.links.email %}<a href="mailto:{{ profile.links.email }}">Email ↗</a>{% endif %}{% if profile.links.linkedin %}<a href="{{ profile.links.linkedin }}" rel="noopener">LinkedIn ↗</a>{% endif %}</div>
