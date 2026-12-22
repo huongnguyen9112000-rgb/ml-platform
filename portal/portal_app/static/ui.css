@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 :root{
   --bg:#f6f4ef; --bg2:#efece4; --card:#fffdf9; --ink:#1b2430; --muted:#5c6673; --line:#ddd8cc;
   --accent:#0f766e; --accent-ink:#fff; --danger:#b42318; --ok:#15803d; --warn:#b45309;
@@ -201,7 +202,7 @@ input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:
 
 
 /* Gen Z editorial portfolio refresh */
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
 :root{
   color-scheme:light;
   --bg:#f8f6f0;--bg2:#eeeae1;--card:#fffefa;--ink:#171717;--muted:#68645e;--line:#ded9cf;
