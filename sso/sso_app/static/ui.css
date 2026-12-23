@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 :root{
   --bg:#f6f4ef; --bg2:#efece4; --card:#fffdf9; --ink:#1b2430; --muted:#5c6673; --line:#ddd8cc;
   --accent:#0f766e; --accent-ink:#fff; --danger:#b42318; --ok:#15803d; --warn:#b45309;
@@ -135,3 +136,14 @@ label.check{display:flex;gap:8px;font-weight:400;align-items:flex-start} label.c
 .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 table{border-collapse:collapse;width:100%;font-size:.92rem} th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top} th{color:var(--muted);font-weight:600;font-size:.82rem}
 tr:last-child td{border-bottom:0} .btn.sm{padding:5px 10px;font-size:.82rem} .small{font-size:.85rem;margin:0}
+
+
+/* Shared editorial visual language with the ML portfolio */
+:root[data-theme="light"]{color-scheme:light;--font:"DM Sans",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace}
+body{font-family:var(--font)}
+h1,h2,h3,.brand,.btn{font-family:"Space Grotesk","DM Sans",sans-serif}
+.top{background:rgba(246,244,239,.92);}
+.card{border-radius:8px;box-shadow:0 8px 24px rgba(27,36,48,.045)}
+.card::before{height:3px}
+.btn{border-radius:4px;letter-spacing:.01em}
+.tag{border-radius:3px}
