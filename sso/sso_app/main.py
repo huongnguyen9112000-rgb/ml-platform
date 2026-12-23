@@ -2,7 +2,7 @@
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, urlsplit
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.gzip import GZipMiddleware
@@ -86,10 +86,29 @@ def render(request: Request, name: str, user=None, **ctx):
     return templates.TemplateResponse(request=request, name=name, context=ctx, headers={"Cache-Control": "no-store"})
 
 
+def guest_app_url(target: str) -> str | None:
+    """Chỉ cho phép bỏ qua đăng nhập tới trang chủ của ứng dụng SSO đã đăng ký."""
+    target = security.safe_next(target)
+    parsed = urlsplit(target)
+    if parsed.path != "/sso/authorize":
+        return None
+    params = parse_qs(parsed.query)
+    client_id = params.get("client_id", [""])[0]
+    redirect_uri = params.get("redirect_uri", [""])[0]
+    client = oidc.CLIENTS.get(client_id)
+    if not client or redirect_uri not in client.get("redirect_uris", []):
+        return None
+    app_url = client.get("app_url", "").rstrip("/")
+    if not app_url.startswith("https://"):
+        return None
+    return app_url + "/"
+
+
 def auth_page(request: Request, name: str, **ctx):
     ctx.setdefault("username", "")
     ctx.setdefault("display_name", "")
     ctx.setdefault("next", security.safe_next(request.query_params.get("next", "")))
+    ctx.setdefault("guest_available", bool(guest_app_url(ctx["next"])))
     return render(request, name, None, **ctx)
 
 
@@ -133,6 +152,15 @@ async def login_submit(request: Request):
     response = RedirectResponse(target, status_code=303)
     start_session(response, request, row.id)
     return response
+
+
+@app.get("/guest", include_in_schema=False)
+def guest_access(next: str = ""):
+    """Mở trang chủ của DA đã đăng ký mà không tạo phiên SSO."""
+    target = guest_app_url(next)
+    if not target:
+        return RedirectResponse("/login", status_code=303)
+    return RedirectResponse(target, status_code=303)
 
 
 @app.get("/register", response_class=HTMLResponse, include_in_schema=False)
