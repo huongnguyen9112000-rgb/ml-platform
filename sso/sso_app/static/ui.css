@@ -156,3 +156,36 @@ html[data-theme="light"] .top{background:rgba(246,244,239,.96)!important;border-
 html[data-theme="light"] .hero{background:radial-gradient(900px 340px at 85% -10%,rgba(15,118,110,.08),transparent 70%),#f6f4ef!important}
 html[data-theme="light"] .card,html[data-theme="light"] .panel,html[data-theme="light"] .diagram{background:#fffdf9!important;border-color:#ddd8cc!important;color:#1b2430!important}
 html[data-theme="light"] .btn.primary{background:#0f766e!important;border-color:#0f766e!important;color:#fff!important}
+ 
+/* SSO editorial layout — mirrors the portfolio's page structure */
+.sso-editorial{background:#f4f0e8;color:#171512}
+.sso-editorial .hero.editorial-hero{background:#f4f0e8!important;color:#171512}
+.sso-editorial .editorial-copy h1{font:500 clamp(3.4rem,7.3vw,7.3rem)/.9 'Space Grotesk',sans-serif;letter-spacing:-.09em;color:#171512}
+.sso-editorial .editorial-copy h1 em,.sso-apps-heading h2 em{font-family:Georgia,serif;font-weight:400;color:#d94d75}
+.sso-editorial .editorial-copy .lead{color:#625b52}
+.sso-editorial .editorial-copy .eyebrow,.sso-apps-heading .eyebrow{color:#d94d75}
+.sso-editorial .editorial-link{color:#171512}
+.sso-editorial .editorial-note{color:#625b52}.sso-editorial .note-star{color:#d94d75}
+.sso-editorial .editorial-grid{grid-template-columns:.86fr 1.14fr;gap:3vw;padding:clamp(28px,4vw,56px) 0 48px}
+.sso-editorial .sso-collage{height:clamp(400px,48vw,590px)}.sso-editorial .sso-collage svg{max-height:590px}
+.sso-editorial .editorial-marquee{border-color:#171512;color:#171512}
+.sso-applications{background:#eae4d9;padding:clamp(48px,7vw,88px) 0}
+.sso-apps-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:32px}
+.sso-apps-heading h2{font:500 clamp(2.8rem,5.4vw,5rem)/.96 'Space Grotesk',sans-serif;letter-spacing:-.075em;color:#171512;margin:0}
+.sso-apps-heading>p{max-width:34ch;color:#625b52;margin:0 0 5px}
+.sso-app-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sso-project-card{--project:#6d4fc2;background:#fffdf8;border:1px solid #d8d0c3;min-height:275px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .18s,box-shadow .18s}
+.sso-project-card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(35,25,18,.08)}
+.sso-project-card.p-da1{--project:#6d4fc2}.sso-project-card.p-da2{--project:#b4456b}.sso-project-card.p-da3{--project:#1f7aa8}.sso-project-card.p-da4{--project:#b8731a}
+.sso-project-meta{display:flex;align-items:center;justify-content:space-between;font:500 .65rem 'DM Mono',monospace;letter-spacing:.12em;color:#716b63}
+.sso-project-mark{width:44px;height:44px;border:1px solid var(--project);color:var(--project);border-radius:50%;display:grid;place-items:center;font:500 1rem 'Space Grotesk',sans-serif}
+.sso-project-info h3{font:600 1.45rem 'Space Grotesk',sans-serif;letter-spacing:-.04em;color:#171512;margin:24px 0 8px}
+.sso-project-info p{font-size:.88rem;line-height:1.6;color:#625b52;max-width:27ch;margin:0}
+.sso-project-bottom{border-top:1px solid #ddd5c8;margin-top:28px;padding-top:14px;display:flex;flex-direction:column;gap:12px}
+.sso-project-type{font:500 .58rem 'DM Mono',monospace;letter-spacing:.1em;color:#81796e}
+.sso-open-link{display:flex;justify-content:space-between;align-items:center;color:#171512;text-decoration:none;font:600 .9rem 'Space Grotesk',sans-serif}
+.sso-open-link span{font-size:1.2rem;color:var(--project)}.sso-open-link:hover{color:var(--project)}
+.sso-dev-note{margin:26px 0 0;color:#625b52;font-size:.88rem}.sso-dev-note a{color:#171512;text-underline-offset:4px}
+.sso-editorial .foot{background:#171512;color:#f4f0e8;border-color:#171512}.sso-editorial .foot a{color:#d8ff4f}
+@media(max-width:900px){.sso-editorial .editorial-grid{grid-template-columns:1fr}.sso-editorial .sso-collage{height:clamp(360px,65vw,520px);max-width:680px;width:100%;margin:auto}.sso-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sso-editorial .editorial-copy h1{font-size:clamp(3.2rem,15vw,5rem)}.sso-editorial .sso-collage{height:350px}.sso-apps-heading{display:block}.sso-apps-heading>p{margin-top:16px}.sso-app-grid{grid-template-columns:1fr}.sso-project-card{min-height:220px}}
