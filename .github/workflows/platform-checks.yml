@@ -1,0 +1,28 @@
+name: Platform checks
+
+on:
+  push:
+    branches: [main, "upgrade/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  portal-and-sso:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            portal/requirements.txt
+            sso/requirements.txt
+      - name: Install portal and SSO dependencies
+        run: python -m pip install -r portal/requirements.txt -r sso/requirements.txt pytest
+      - name: Test portal platform APIs and UI
+        run: python -m pytest tests/test_portal_system.py -q
+      - name: Test SSO end-to-end flows
+        run: python -m pytest tests/test_e2e.py -q
+      - name: Compile Python modules
+        run: python -m compileall -q portal/portal_app sso/sso_app sso_client integrations

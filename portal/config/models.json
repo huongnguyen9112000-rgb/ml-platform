@@ -1,0 +1,46 @@
+[
+  {
+    "id": "da1",
+    "name": "Iris",
+    "family": "Phân loại đa mô hình",
+    "methods": ["SVM", "Logistic Regression", "KNN", "Random Forest"],
+    "serving": "FastAPI · /predict · /predict/batch",
+    "data_store": "SQLite cục bộ cho tài khoản và vườn cây",
+    "owner": "integrations/da1",
+    "version_source": "Từng dịch vụ DA1 công bố qua /api/info",
+    "metrics_source": "Đánh giá chéo và metadata tại DA1"
+  },
+  {
+    "id": "da2",
+    "name": "OncoCare",
+    "family": "Phân loại nhị phân bằng SVM",
+    "methods": ["RBF", "Linear", "Polynomial", "Sigmoid", "Laplacian", "Cosine"],
+    "serving": "FastAPI · /predict · /predict_batch",
+    "data_store": "SQLite hoặc PostgreSQL qua DATABASE_URL",
+    "owner": "integrations/da2",
+    "version_source": "Metadata mô hình tại DA2",
+    "metrics_source": "Cross-validation 5-fold tại DA2"
+  },
+  {
+    "id": "da3",
+    "name": "Air Quality Forecast",
+    "family": "Dự báo chuỗi thời gian",
+    "methods": ["Stacking", "Voting", "Random Forest"],
+    "serving": "FastAPI · /api/v1/forecasts",
+    "data_store": "Bộ đệm RAM 72 giờ trong bản tích hợp hiện tại",
+    "owner": "integrations/da3",
+    "version_source": "Health API và cấu hình mô hình tại DA3",
+    "metrics_source": "Metrics do predictor DA3 công bố"
+  },
+  {
+    "id": "da4",
+    "name": "MovieMatch",
+    "family": "Gợi ý cộng tác item-item",
+    "methods": ["Item-item collaborative filtering"],
+    "serving": "FastAPI · API gợi ý trong dịch vụ MovieMatch",
+    "data_store": "PostgreSQL qua SQLAlchemy",
+    "owner": "integrations/da4",
+    "version_source": "Cấu hình mô hình tại DA4",
+    "metrics_source": "Đánh giá phản hồi gợi ý tại DA4"
+  }
+]

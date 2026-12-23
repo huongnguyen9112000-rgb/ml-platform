@@ -94,3 +94,21 @@ python tests/check_integrations.py <thư mục chứa các repo>   # chạy th�
 - **Chưa thử trên Render thật** (môi trường làm việc không truy cập được các trang onrender.com).
 - da1 và da2 dùng SQLite: trên Render miễn phí, dữ liệu mất khi triển khai lại. Muốn bền thì chuyển sang PostgreSQL (da2 đã hỗ trợ qua `DATABASE_URL`).
 - Gói Postgres miễn phí của Render hết hạn sau một thời gian; Neon/Supabase phù hợp hơn cho CSDL của SSO.
+
+
+## 9. Platform overview APIs (bản nâng cấp)
+
+- GET /api/system: tổng hợp trạng thái thực tế từ health endpoint của SSO và DA1–DA4; trả số dịch vụ online/waking/down/error và độ trễ probe trung bình của những dịch vụ có số đo.
+- GET /api/models: danh mục metadata tập trung cho bốn mô hình (họ mô hình, phương pháp, API phục vụ, nơi lưu dữ liệu và nơi sở hữu phiên bản/metrics).
+- GET /api/status vẫn được giữ nguyên để không phá vỡ frontend/consumer cũ.
+
+**Lưu ý về số liệu:** latency ở /api/system là thời gian gọi health endpoint từ Portal, không phải benchmark tải hay latency dự đoán. Model catalog là metadata mô tả, chưa phải artifact registry có khả năng lưu file model, duyệt version hoặc rollback.
+
+## 10. Phạm vi kỹ thuật và việc cần hoàn tất trước khi nghiệm thu
+
+- integrations/ là snapshot các file tích hợp để chép vào bốn repository ứng dụng; không phải toàn bộ mã nguồn bốn ứng dụng. Thay đổi ở đây chưa tự động cập nhật các repo ứng dụng độc lập.
+- DA3 trong snapshot hiện tại lưu lịch sử quan trắc trong buffer RAM; muốn dữ liệu bền qua restart cần triển khai adapter lưu trữ và migration trong repository Air Quality gốc, sau đó kiểm thử backfill/idempotency.
+- DA1 đang dùng SQLite; DA2 hỗ trợ PostgreSQL nhưng phải cấu hình DATABASE_URL; cần xác minh cấu hình database bền vững trên từng dịch vụ đang chạy.
+- DA4 cần kiểm thử end-to-end trên PostgreSQL thật hoặc môi trường test tương đương trước khi xác nhận SSO/API.
+- GitHub Actions kiểm tra Portal API/UI và compile Portal/SSO. Nó không thay thế kiểm thử tích hợp thật với bốn dịch vụ triển khai riêng.
+
