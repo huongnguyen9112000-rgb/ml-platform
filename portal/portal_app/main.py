@@ -90,7 +90,10 @@ def model_catalog():
 
 async def _probe_model_metadata(model: dict) -> dict:
     started = time.perf_counter()
-    url = model["app_url"].rstrip("/") + model["metadata_path"]
+    project = next((item for item in PROJECTS if item["id"] == model["id"]), None)
+    if project is None:
+        return {"id": model["id"], "state": "unconfigured", "metadata": None}
+    url = project["app_url"].rstrip("/") + model["metadata_path"]
     try:
         response = await status.client().get(url, timeout=4.0)
         latency_ms = round((time.perf_counter() - started) * 1000, 1)
