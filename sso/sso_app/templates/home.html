@@ -1,32 +1,132 @@
 {% extends "base.html" %}
 {% block body %}
-<main>
-<section class="hero"><div class="wrap">
-  {% if user %}
-    <p class="eyebrow">Đã đăng nhập</p>
-    <h1>Xin chào, {{ user.display_name }}</h1>
-    <p class="lead">Bấm vào một ứng dụng để vào thẳng, không phải đăng nhập lại.</p>
-  {% else %}
-    <p class="eyebrow">Đăng nhập một lần</p>
-    <h1>Một tài khoản cho cả bốn ứng dụng</h1>
-    <p class="lead">Đăng ký hoặc đăng nhập ở đây, sau đó mở ứng dụng nào cũng được nhận ra ngay.</p>
-    <div class="cta"><a class="btn primary" href="/register">Tạo tài khoản</a><a class="btn" href="/login">Đăng nhập</a></div>
-  {% endif %}
-</div></section>
-<section class="block"><div class="wrap">
-  <div class="grid apps">
-  {% for a in apps %}
-    <article class="card p-{{ a.id }}">
-      <header><span class="tag">{{ a.id | upper }}</span></header>
-      <h3>{{ a.name }}</h3>
-      <footer>
-        {% if user %}<a class="btn primary" href="{{ a.url }}" rel="noopener">Mở {{ a.name }}</a>
-        {% else %}<a class="btn" href="/login?next=/">Đăng nhập để mở</a>{% endif %}
-      </footer>
-    </article>
-  {% endfor %}
-  </div>
-  <p class="muted" style="margin-top:20px">Bạn là nhà phát triển và muốn gọi API mô hình từ chương trình của mình? Xem <a href="/developer">API cho nhà phát triển</a>.</p>
-</div></section>
+<main class="sso-editorial">
+  <section class="hero editorial-hero">
+    <div class="wrap editorial-wrap">
+      <div class="editorial-kicker"><span>THE PROJECT DESK / CENTRAL ACCESS</span><span>DATA SCIENCE · 24CKDL</span></div>
+      <div class="editorial-grid sso-editorial-grid">
+        <div class="editorial-copy">
+          {% if user %}<p class="eyebrow">SIGNED IN / {{ user.display_name | upper }}</p>{% else %}<p class="eyebrow">ONE ACCOUNT / FOUR PROJECTS</p>{% endif %}
+          <h1>One login,<br><em>four ways</em><br>to explore<span class="pink-dot">.</span></h1>
+          <p class="lead">Không gian truy cập chung cho bốn dự án Khoa học dữ liệu. Chọn một dự án để tiếp tục khám phá.</p>
+          <div class="editorial-actions">
+            {% if user %}<a class="btn primary" href="#applications">Explore projects <span>↘</span></a>{% else %}<a class="btn primary" href="/login">Đăng nhập ↗</a><a class="editorial-link" href="/register">Tạo tài khoản ↗</a>{% endif %}
+            {% if PORTAL_URL %}<a class="editorial-link" href="{{ PORTAL_URL }}">Back to portfolio ↗</a>{% endif %}
+          </div>
+          <div class="editorial-note"><span class="note-star">✳</span><span>One account.<br>All your projects.</span></div>
+        </div>
+        <div class="editorial-visual portfolio-collage sso-collage" aria-label="Minh họa tổng hợp bốn dự án khoa học dữ liệu">
+          <svg viewBox="0 0 760 650" role="img" aria-labelledby="collageTitle collageDesc" xmlns="http://www.w3.org/2000/svg">
+            <title id="collageTitle">Four projects, one data universe</title>
+            <desc id="collageDesc">Bốn chủ đề Iris, OncoCare, Air Quality Forecast và MovieMatch kết nối bởi mạng lưới dữ liệu trung tâm.</desc>
+            <defs>
+              <linearGradient id="paperBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5f0e6"/><stop offset="1" stop-color="#e5dfd2"/></linearGradient>
+              <linearGradient id="citySky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a8c0b4"/><stop offset="1" stop-color="#e1d9c8"/></linearGradient>
+              <linearGradient id="film" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d94d75"/><stop offset="1" stop-color="#7c5268"/></linearGradient>
+              <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#28251f" flood-opacity=".15"/></filter>
+            </defs>
+            <rect x="18" y="18" width="724" height="614" rx="5" fill="url(#paperBg)" stroke="#171512" stroke-width="1.4"/>
+            <path d="M38 92H722M38 568H722" stroke="#b9b0a1" stroke-width="1"/>
+            <text x="48" y="60" fill="#625b52" font-size="13" letter-spacing="3" font-family="monospace">FOUR PROJECTS / ONE DATA UNIVERSE</text>
+            <text x="710" y="60" text-anchor="end" fill="#d94d75" font-size="12" letter-spacing="2" font-family="monospace">DS—24</text>
+            <!-- Iris classification -->
+            <g transform="translate(58 120)">
+              <rect width="250" height="185" rx="3" fill="#e8dfd2" stroke="#c7bdad"/>
+              <text x="16" y="25" fill="#625b52" font-size="11" letter-spacing="2" font-family="monospace">01 / IRIS</text>
+              <path d="M115 155Q105 105 128 53M129 124Q82 115 62 75M128 124Q170 113 190 75" fill="none" stroke="#61765a" stroke-width="5" stroke-linecap="round"/>
+              <path d="M126 86C82 84 65 45 93 37C112 31 124 53 128 68C133 43 154 23 174 39C194 56 163 83 132 91C155 98 169 121 151 135C132 149 119 113 126 86Z" fill="#a68aa7" stroke="#7c6681" stroke-width="2"/>
+              <path d="M128 76C112 56 107 43 113 31M130 79C145 57 157 48 169 49" fill="none" stroke="#e9d6c8" stroke-width="3"/>
+              <circle cx="206" cy="132" r="23" fill="#d8ff4f" opacity=".85"/>
+              <text x="206" y="136" text-anchor="middle" fill="#171512" font-size="10" font-family="monospace">KNN</text>
+              <text x="16" y="168" fill="#716b63" font-size="10" font-family="monospace">4 FEATURES · 8 MODELS</text>
+            </g>
+            <!-- OncoCare -->
+            <g transform="translate(450 120)">
+              <rect width="250" height="185" rx="3" fill="#eee4df" stroke="#c7bdad"/>
+              <text x="16" y="25" fill="#625b52" font-size="11" letter-spacing="2" font-family="monospace">02 / ONCOCARE</text>
+              <circle cx="123" cy="96" r="61" fill="#d9b4b8" opacity=".42"/>
+              <circle cx="123" cy="96" r="46" fill="#c88c9c" opacity=".35"/>
+              <g fill="#8d657c" stroke="#f4d9d6" stroke-width="3">
+                <circle cx="91" cy="75" r="17"/><circle cx="135" cy="63" r="14"/><circle cx="157" cy="100" r="19"/><circle cx="112" cy="119" r="21"/><circle cx="77" cy="119" r="10"/><circle cx="133" cy="143" r="9"/>
+              </g>
+              <g fill="#f2d5d0"><circle cx="91" cy="75" r="6"/><circle cx="135" cy="63" r="5"/><circle cx="157" cy="100" r="7"/><circle cx="112" cy="119" r="8"/></g>
+              <path d="M20 151Q75 130 120 155T230 145" fill="none" stroke="#d94d75" stroke-width="2"/>
+              <text x="16" y="172" fill="#716b63" font-size="10" font-family="monospace">CELL FEATURES · SVM</text>
+            </g>
+            <!-- Air quality -->
+            <g transform="translate(58 345)">
+              <rect width="250" height="185" rx="3" fill="url(#citySky)" stroke="#c7bdad"/>
+              <text x="16" y="25" fill="#31423c" font-size="11" letter-spacing="2" font-family="monospace">03 / AIR QUALITY</text>
+              <path d="M0 105Q65 78 120 101T250 88V160H0Z" fill="#7f9689" opacity=".28"/>
+              <g fill="#526c64">
+                <path d="M24 145V90H49V145ZM56 145V65H84V145ZM91 145V100H112V145ZM121 145V48H153V145ZM162 145V80H187V145ZM195 145V57H223V145Z"/>
+                <path d="M65 65V50H75V65M129 48V31H144V48M202 57V42H215V57" fill="#41584f"/>
+              </g>
+              <path d="M12 118C43 108 56 124 83 101S129 112 151 87S192 98 237 57" fill="none" stroke="#d94d75" stroke-width="3"/>
+              <g fill="#f8f1e7" stroke="#d94d75" stroke-width="2"><circle cx="83" cy="101" r="4"/><circle cx="151" cy="87" r="4"/><circle cx="237" cy="57" r="4"/></g>
+              <text x="16" y="172" fill="#31423c" font-size="10" font-family="monospace">PM2.5 · FORECAST</text>
+            </g>
+            <!-- MovieMatch -->
+            <g transform="translate(450 345)">
+              <rect width="250" height="185" rx="3" fill="#e7dcd4" stroke="#c7bdad"/>
+              <text x="16" y="25" fill="#625b52" font-size="11" letter-spacing="2" font-family="monospace">04 / MOVIEMATCH</text>
+              <g transform="translate(35 48) rotate(-8 90 52)">
+                <rect x="0" y="0" width="174" height="105" rx="5" fill="#24211e"/>
+                <rect x="11" y="10" width="152" height="85" fill="url(#film)"/>
+                <path d="M20 83L57 35L86 67L111 25L153 83Z" fill="#e5c4ad" opacity=".8"/>
+                <circle cx="117" cy="38" r="12" fill="#f1d5aa"/>
+                <g fill="#f4f0e8"><rect x="6" y="17" width="6" height="12"/><rect x="6" y="42" width="6" height="12"/><rect x="6" y="68" width="6" height="12"/><rect x="162" y="17" width="6" height="12"/><rect x="162" y="42" width="6" height="12"/><rect x="162" y="68" width="6" height="12"/></g>
+              </g>
+              <g fill="none" stroke="#d94d75" stroke-width="1.5"><circle cx="204" cy="137" r="15"/><circle cx="204" cy="137" r="6"/><path d="M189 137H219M204 122V152"/></g>
+              <text x="16" y="172" fill="#716b63" font-size="10" font-family="monospace">ITEM–ITEM · RECOMMENDER</text>
+            </g>
+            <!-- central data network -->
+            <g filter="url(#softShadow)">
+              <circle cx="380" cy="326" r="91" fill="#171512" stroke="#d8ff4f" stroke-width="3"/>
+              <circle cx="380" cy="326" r="69" fill="none" stroke="#8c9272" stroke-dasharray="3 7"/>
+              <g stroke="#d8ff4f" stroke-width="1.4" opacity=".85">
+                <path d="M328 298L359 277L399 285L430 313L413 352L378 371L340 350L328 298M359 277L378 371M399 285L340 350M328 298L430 313M340 350L413 352"/>
+              </g>
+              <g fill="#d94d75" stroke="#f4f0e8" stroke-width="2"><circle cx="328" cy="298" r="5"/><circle cx="359" cy="277" r="5"/><circle cx="399" cy="285" r="5"/><circle cx="430" cy="313" r="5"/><circle cx="413" cy="352" r="5"/><circle cx="378" cy="371" r="5"/><circle cx="340" cy="350" r="5"/></g>
+              <text x="380" y="321" text-anchor="middle" fill="#f4f0e8" font-size="24" font-weight="700" letter-spacing="2" font-family="sans-serif">DATA</text>
+              <text x="380" y="342" text-anchor="middle" fill="#d8ff4f" font-size="10" letter-spacing="2" font-family="monospace">CONNECTS ALL</text>
+            </g>
+            <g fill="none" stroke="#d94d75" stroke-width="2" stroke-dasharray="5 7" opacity=".8">
+              <path d="M308 215L323 255L335 278M450 215L434 255L425 279M308 438L325 398L337 373M450 438L433 398L423 373"/>
+            </g>
+            <text x="380" y="602" text-anchor="middle" fill="#625b52" font-size="12" letter-spacing="3" font-family="monospace">DATA · MODELS · IDEAS · PRODUCTS</text>
+          </svg>
+        </div>
+      </div>
+      <div class="editorial-marquee"><span>IRIS · ONCOCARE · AIR QUALITY · MOVIEMATCH · DATA CONNECTS ALL ·</span><span>IRIS · ONCOCARE · AIR QUALITY · MOVIEMATCH · DATA CONNECTS ALL ·</span></div>
+    </div>
+  </section>
+  <section id="applications" class="block sso-applications">
+    <div class="wrap">
+      <div class="sso-apps-heading">
+        <div><p class="eyebrow">01 / SELECT A PROJECT</p><h2>Your next<br><em>discovery.</em></h2></div>
+        <p>Đăng nhập một lần, truy cập liền mạch vào các ứng dụng đã tích hợp.</p>
+      </div>
+      <div class="sso-app-grid">
+      {% for a in apps %}
+        <article class="sso-project-card p-{{ a.id }}">
+          <div class="sso-project-meta"><span>{{ a.id | upper }} / 0{{ loop.index }}</span><span class="sso-project-mark">{% if a.id == "da1" %}I{% elif a.id == "da2" %}O{% elif a.id == "da3" %}AQ{% else %}M{% endif %}</span></div>
+          <div class="sso-project-info">
+            <h3>{{ a.name }}</h3>
+            {% if a.id == "da1" %}<p>Phân loại hoa Iris và khám phá các mô hình học máy.</p>
+            {% elif a.id == "da2" %}<p>Phân tích dữ liệu y sinh và hỗ trợ khám phá đặc trưng.</p>
+            {% elif a.id == "da3" %}<p>Phân tích và dự báo chất lượng không khí theo dữ liệu.</p>
+            {% else %}<p>Khám phá gợi ý phim dựa trên mức độ tương đồng.</p>{% endif %}
+          </div>
+          <div class="sso-project-bottom">
+            <span class="sso-project-type">DATA SCIENCE / WEB APP</span>
+            {% if user %}<a class="sso-open-link" href="{{ a.url }}" rel="noopener">Mở dự án <span>↗</span></a>{% else %}<a class="sso-open-link" href="/login?next=/" >Đăng nhập để mở <span>↗</span></a>{% endif %}
+          </div>
+        </article>
+      {% endfor %}
+      </div>
+      <p class="sso-dev-note">Dành cho nhà phát triển? <a href="/developer">Khám phá API &amp; tài liệu tích hợp ↗</a></p>
+    </div>
+  </section>
 </main>
 {% endblock %}
