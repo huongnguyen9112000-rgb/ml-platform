@@ -11,7 +11,7 @@
           <p class="lead">{{ profile.tagline }}</p>
           <div class="editorial-actions">
             <a class="btn primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
-            {% if sso_url %}<a class="editorial-link" href="{{ sso_url }}/login">Đăng nhập SSO ↗</a>{% endif %}
+            {% if sso_url %}<a class="editorial-link" href="{{ sso_url }}/login">Đăng nhập SSO ↗</a><a class="editorial-link" href="{{ sso_url }}/#applications">Truy cập ứng dụng với tư cách khách ↗</a>{% endif %}
           </div>
           <div class="editorial-note"><span class="note-star">✳</span><span>Learning in public.<br>Building with data.</span></div>
         </div>
