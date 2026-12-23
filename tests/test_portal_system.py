@@ -67,3 +67,32 @@ def test_home_contains_live_system_and_model_sections():
         for phrase in ("LIVE SYSTEM OVERVIEW", "MODEL CATALOG", "Iris", "OncoCare",
                        "Air Quality Forecast", "MovieMatch", "data-service-state"):
             assert phrase in response.text
+
+
+class _MetadataResponse:
+    status_code = 200
+
+    @staticmethod
+    def json():
+        return {"model_version": "test-v1"}
+
+
+class _MetadataClient:
+    async def get(self, url, timeout):
+        assert url.endswith(("/api/info", "/metadata", "/api/v1/model", "/api/model-info"))
+        return _MetadataResponse()
+
+
+def test_live_model_registry_probes_four_models_and_caches(monkeypatch):
+    monkeypatch.setattr(status, "client", lambda: _MetadataClient())
+    monkeypatch.setattr(main, "_MODEL_LIVE_CACHE", {"items": [], "expires_at": 0.0})
+    with TestClient(main.app) as client:
+        first = client.get("/api/models/live")
+        assert first.status_code == 200
+        payload = first.json()
+        assert payload["cached"] is False
+        assert len(payload["models"]) == 4
+        assert all(item["live"]["state"] == "available" for item in payload["models"])
+        second = client.get("/api/models/live")
+        assert second.status_code == 200
+        assert second.json()["cached"] is True
