@@ -133,9 +133,44 @@
     </div>
   </section>
 
+  <section id="system" class="block system-v2">
+    <div class="wrap">
+      <div class="projects-heading">
+        <div><p class="eyebrow">03 / LIVE SYSTEM OVERVIEW</p><h2>One platform.<br>Every module in view.</h2></div>
+        <p class="muted heading-note">Trạng thái được lấy trực tiếp từ health endpoint của từng dịch vụ. Số liệu latency là thời gian probe từ Portal, không phải benchmark tải.</p>
+      </div>
+      <div class="system-summary" id="system-summary" aria-live="polite">
+        <div><span class="mini-label">SERVICES ONLINE</span><strong data-summary="up">—</strong></div>
+        <div><span class="mini-label">TOTAL SERVICES</span><strong data-summary="total">—</strong></div>
+        <div><span class="mini-label">AVERAGE PROBE</span><strong data-summary="latency">—</strong></div>
+        <div><span class="mini-label">LAST CHECK</span><strong data-summary="checked">—</strong></div>
+      </div>
+      <div class="system-service-grid">
+        {% for service in services %}
+        <article class="system-service" data-service="{{ service.id }}">
+          <div class="system-service-top"><span class="mini-label">{{ service.id | upper }}</span><span class="state" data-service-state="{{ service.id }}" data-state="unknown">Đang kiểm tra…</span></div>
+          <h3>{{ service.name }}</h3>
+          <p class="system-latency" data-service-latency="{{ service.id }}">Chưa có phép đo</p>
+        </article>
+        {% endfor %}
+      </div>
+      <div class="model-catalog-heading"><div><p class="eyebrow">04 / MODEL CATALOG</p><h3>Model map</h3></div><a class="text-link" href="/api/models">JSON catalog ↗</a></div>
+      <div class="model-catalog">
+        {% for model in models %}
+        <article class="model-row">
+          <span class="model-id">{{ model.id | upper }}</span>
+          <div><b>{{ model.name }}</b><p>{{ model.family }}</p><small>{{ model.methods | join(" · ") }}</small></div>
+          <span class="model-store">{{ model.data_store }}</span>
+        </article>
+        {% endfor %}
+      </div>
+      <p class="catalog-note">Đây là danh mục metadata trung tâm, không phải artifact registry. Phiên bản model, artifact và metrics chi tiết vẫn do từng module sở hữu.</p>
+    </div>
+  </section>
+
   <section id="architecture" class="block architecture-v2">
     <div class="wrap">
-      <div class="projects-heading"><div><p class="eyebrow">03 / SYSTEM DESIGN</p><h2>Không chỉ là 4 website.<br>Là một hệ thống.</h2></div><p class="muted heading-note">Các thành phần được tách thành dịch vụ độc lập để dễ triển khai, bảo trì và giới hạn sự cố.</p></div>
+      <div class="projects-heading"><div><p class="eyebrow">05 / SYSTEM DESIGN</p><h2>Không chỉ là 4 website.<br>Là một hệ thống.</h2></div><p class="muted heading-note">Các thành phần được tách thành dịch vụ độc lập để dễ triển khai, bảo trì và giới hạn sự cố.</p></div>
       <div class="architecture-board">
         <div class="arch-top"><span class="arch-icon">P</span><div><b>ML PORTAL</b><small>Trang giới thiệu · Không yêu cầu đăng nhập</small></div><span class="arch-tag">PUBLIC</span></div>
         <div class="arch-connector"><span>Điều hướng tới ứng dụng</span></div>
