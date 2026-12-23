@@ -14,6 +14,7 @@ from portal_app import config, status
 BASE = Path(__file__).resolve().parent
 PROFILE = config.load_json("profile.json")
 PROJECTS = config.load_json("projects.json")
+MODELS = config.load_json("models.json")
 # SSO cũng được theo dõi như một dịch vụ độc lập, hiển thị cùng các dự án
 SERVICES = ([{"id": "sso", "name": "SSO", "app_url": config.SSO_URL, "health_path": "/health"}]
             if config.SSO_URL else [])
@@ -29,7 +30,7 @@ def app_link(p: dict) -> str:
 
 def render_home() -> None:
     html = templates.get_template("home.html").render(
-        profile=PROFILE, projects=PROJECTS, sso_url=config.SSO_URL,
+        profile=PROFILE, projects=PROJECTS, sso_url=config.SSO_URL, services=PROJECTS + SERVICES, models=MODELS,
         links={p["id"]: app_link(p) for p in PROJECTS})
     _HOME["html"] = html
     _HOME["etag"] = '"' + hashlib.sha256(html.encode()).hexdigest()[:16] + '"'
@@ -75,6 +76,34 @@ def projects():
 @app.get("/api/status", tags=["Portal"])
 async def api_status():
     return {"projects": await status.get_status(PROJECTS + SERVICES)}
+
+
+@app.get("/api/models", tags=["Platform"])
+def model_catalog():
+    """Danh mục metadata mô hình; không giả vờ là kho artifact/version registry."""
+    return {"models": MODELS, "source": "portal/config/models.json",
+            "note": "Metadata tập trung; artifact, phiên bản triển khai và metrics chi tiết do từng dịch vụ quản lý."}
+
+
+@app.get("/api/system", tags=["Platform"])
+async def system_overview():
+    """Tổng hợp trạng thái dịch vụ và số liệu probe thực tế, giữ nguyên /api/status."""
+    services = await status.get_status(PROJECTS + SERVICES)
+    counts = {key: sum(1 for item in services if item["state"] == key)
+              for key in ("up", "waking", "down", "error")}
+    measured = [item["latency_ms"] for item in services if isinstance(item.get("latency_ms"), int)]
+    return {
+        "summary": {
+            "total_services": len(services),
+            "up": counts["up"], "waking": counts["waking"],
+            "down": counts["down"], "error": counts["error"],
+            "average_probe_latency_ms": round(sum(measured) / len(measured)) if measured else None,
+            "measured_services": len(measured),
+        },
+        "services": services,
+        "models": MODELS,
+        "checked_at": max((item.get("checked_at", 0) for item in services), default=0),
+    }
 
 
 @app.get("/health", tags=["Portal"])
