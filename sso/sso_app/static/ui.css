@@ -147,3 +147,12 @@ h1,h2,h3,.brand,.btn{font-family:"Space Grotesk","DM Sans",sans-serif}
 .card::before{height:3px}
 .btn{border-radius:4px;letter-spacing:.01em}
 .tag{border-radius:3px}
+
+/* Hard override: keep SSO in the same warm-light palette as the portfolio */
+html[data-theme="light"]{color-scheme:light!important}
+html[data-theme="light"]{--bg:#f6f4ef!important;--bg2:#efece4!important;--card:#fffdf9!important;--ink:#1b2430!important;--muted:#5c6673!important;--line:#ddd8cc!important;--accent:#0f766e!important;--accent-ink:#fff!important;--da1:#6d4fc2!important;--da2:#b4456b!important;--da3:#1f7aa8!important;--da4:#b8731a!important;--shadow:0 1px 2px rgba(27,36,48,.06),0 8px 24px rgba(27,36,48,.06)!important}
+html[data-theme="light"] body{background:#f6f4ef!important;color:#1b2430!important}
+html[data-theme="light"] .top{background:rgba(246,244,239,.96)!important;border-bottom:1px solid #ddd8cc!important}
+html[data-theme="light"] .hero{background:radial-gradient(900px 340px at 85% -10%,rgba(15,118,110,.08),transparent 70%),#f6f4ef!important}
+html[data-theme="light"] .card,html[data-theme="light"] .panel,html[data-theme="light"] .diagram{background:#fffdf9!important;border-color:#ddd8cc!important;color:#1b2430!important}
+html[data-theme="light"] .btn.primary{background:#0f766e!important;border-color:#0f766e!important;color:#fff!important}
