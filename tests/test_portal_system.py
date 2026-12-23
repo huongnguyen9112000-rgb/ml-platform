@@ -1,9 +1,11 @@
+import os
 import sys
 from pathlib import Path
 
 from fastapi.testclient import TestClient
 
 ROOT = Path(__file__).resolve().parents[1]
+os.environ.setdefault("SSO_URL", "https://sso.example.test")
 sys.path.insert(0, str(ROOT / "portal"))
 
 from portal_app import main, status  # noqa: E402
@@ -26,7 +28,7 @@ def test_model_catalog_is_explicit_metadata():
         assert payload["source"] == "portal/config/models.json"
         assert len(payload["models"]) == 4
         assert {item["id"] for item in payload["models"]} == {"da1", "da2", "da3", "da4"}
-        assert "không phải" in payload["note"]
+        assert "Metadata tập trung" in payload["note"]
 
 
 def test_system_overview_aggregates_live_probe_results(monkeypatch):
