@@ -10,7 +10,7 @@
           <h1>One login,<br><em>four ways</em><br>to explore<span class="pink-dot">.</span></h1>
           <p class="lead">Không gian truy cập chung cho bốn dự án Khoa học dữ liệu. Chọn một dự án để tiếp tục khám phá.</p>
           <div class="editorial-actions">
-            {% if user %}<a class="btn primary" href="#applications">Explore projects <span>↘</span></a>{% else %}<a class="btn primary" href="/login">Đăng nhập ↗</a><a class="editorial-link" href="/register">Tạo tài khoản ↗</a>{% endif %}
+            {% if user %}<a class="btn primary" href="#applications">Explore projects <span>↘</span></a>{% else %}<a class="btn primary" href="/login">Đăng nhập ↗</a><a class="editorial-link" href="/register">Tạo tài khoản ↗</a><a class="editorial-link guest-entry" href="#applications">Truy cập với tư cách khách ↓</a>{% endif %}
             {% if PORTAL_URL %}<a class="editorial-link" href="{{ PORTAL_URL }}">Back to portfolio ↗</a>{% endif %}
           </div>
           <div class="editorial-note"><span class="note-star">✳</span><span>One account.<br>All your projects.</span></div>
@@ -120,7 +120,7 @@
           </div>
           <div class="sso-project-bottom">
             <span class="sso-project-type">DATA SCIENCE / WEB APP</span>
-            {% if user %}<a class="sso-open-link" href="{{ a.url }}" rel="noopener">Mở dự án <span>↗</span></a>{% else %}<a class="sso-open-link" href="/login?next=/" >Đăng nhập để mở <span>↗</span></a>{% endif %}
+            {% if user %}<a class="sso-open-link" href="{{ a.url }}" rel="noopener">Mở dự án <span>↗</span></a>{% else %}<a class="sso-open-link" href="{{ a.url }}" rel="noopener">Vào với tư cách khách <span>↗</span></a>{% endif %}
           </div>
         </article>
       {% endfor %}
